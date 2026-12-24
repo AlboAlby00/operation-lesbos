@@ -39,11 +39,19 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 #win h2{font-size:clamp(36px,10vw,58px);line-height:1.05}
 #win p{max-width:27em;font-size:18px}
 #prize{width:min(76vw,46vh,380px);height:auto}
+#tease,#prizebox{display:flex;flex-direction:column;align-items:center;gap:16px}
+#tease{gap:26px}#tease p{font-size:23px;font-weight:900;line-height:1.35}
+#tease>*{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}#tease>.on{opacity:1;transform:none}
+#tease b{display:flex;gap:14px}#tease i{width:18px;height:18px;border-radius:50%;background:var(--sun);animation:beat .6s ease-in-out infinite alternate}
+#tease i:nth-child(2){animation-delay:.2s}#tease i:nth-child(3){animation-delay:.4s}
+#prizebox{animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+#win .fine{font-size:16px;background:var(--deep);padding:8px 16px;border-radius:12px}
+@keyframes beat{to{transform:scale(.4)}}@keyframes pop{from{transform:scale(.3)}}
 #win button{background:#fff;color:var(--red);font-size:18px;padding:10px 24px}
 #fx{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 #fx i{position:absolute;top:-20px;width:10px;height:16px;animation:fall 4s linear infinite}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-@media(prefers-reduced-motion:reduce){#fx{display:none}}
+@media(prefers-reduced-motion:reduce){#fx{display:none}#tease *,#prizebox{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -63,7 +71,14 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 
 <div id="win" hidden>
   <div>
-    <h2>Lesbos is yours, Commander!</h2>
+    <div id="tease" aria-live="polite">
+      <h2>Lesbos is yours, Commander!</h2>
+      <p>Thanks to the increased tax revenue from the conquest…</p>
+      <p>…the Turkish state can finally afford to reward you with…</p>
+      <b><i></i><i></i><i></i></b>
+    </div>
+    <div id="prizebox" hidden>
+    <h2>A Prada perfume!</h2>
     <svg id="prize" viewBox="0 0 400 400" role="img" aria-label="Illustration of a Prada perfume bottle">
       <defs>
         <linearGradient id="g1" x1="0" x2="1"><stop stop-color="#ffe9e2"/><stop offset=".55" stop-color="#f8b9a9"/><stop offset="1" stop-color="#e58f83"/></linearGradient>
@@ -89,8 +104,10 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
       <text x="200" y="238" text-anchor="middle" font-family="Didot,'Bodoni MT',Georgia,serif" font-size="27" letter-spacing="3" fill="#fff">PRADA</text>
       <path d="M322 72l7 20 20 7-20 7-7 20-7-20-20-7 20-7zM76 116l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#ffd34d"/>
     </svg>
-    <p>For outstanding service to the Turkish military, you are awarded a Prada perfume. Show this screen to claim it.</p>
+    <p>For outstanding service to the Turkish military. Show this screen to claim it.</p>
+    <p class="fine">The reward can't be converted into a luxury bag ;)</p>
     <button id="again">Invade again</button>
+    </div>
   </div>
   <div id="fx"></div>
 </div>
@@ -237,7 +254,12 @@ function begin(){
   towns=TOWNS.map(([name,lon,lat,hp,msg])=>({name,lon,lat,hp,max:hp,msg}));
   $('#start').hidden=$('#win').hidden=true;$('#hud').hidden=false;mode='sail';say('Drag to steer. Collect tea, roach the rest');tune([392,440,523]);
 }
-function victory(){mode='won';$('#hud').hidden=$('#msg').hidden=true;$('#win').hidden=false;$('#win').scrollTop=0;tune([523,523,659,784,659,1047]);
+function victory(){mode='won';$('#hud').hidden=$('#msg').hidden=true;$('#win').hidden=false;$('#win').scrollTop=0;
+  const L=[...$('#tease').children];L.forEach(e=>e.classList.remove('on'));$('#tease').hidden=false;$('#prizebox').hidden=true;$('#fx').innerHTML='';
+  [200,2000,4800,7200].forEach((ms,i)=>setTimeout(()=>{L[i].classList.add('on');beep([523,330,294,262][i],.3,'triangle',.12)},ms));
+  for(let i=0;i<24;i++)setTimeout(()=>beep(i&1?92:80,.09,'triangle',.05+i*.005),7300+i*90);
+  setTimeout(reveal,9600)}
+function reveal(){$('#tease').hidden=true;$('#prizebox').hidden=false;tune([523,523,659,784,659,1047]);
   $('#fx').innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${rnd(0,100)}%;background:${['#fff','#ffd34d','#ff8b93'][i%3]};animation-delay:-${rnd(0,4)}s"></i>`).join('')}
 $('#go').onclick=$('#again').onclick=begin;
 $('#mute').onclick=()=>{sound=!sound;$('#mute').textContent=sound?'Sound on':'Sound off'};
