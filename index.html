@@ -211,8 +211,7 @@ function title(){
 const STORY=[
   ['Ankara, Monday morning','Inflation is so high that the price of a simit goes up while you are still chewing it.'],
   ['Emergency meeting','“Minister, people are starting to notice the economy.” “Quick! We need a distraction!”'],
-  ['The options','A national holiday? Too expensive. Winning the World Cup? Too unlikely. Invading Lesbos? Well… the boats are already paid for.'],
-  ['The official reason','“On Lesbos, they call it GREEK coffee.” The nation is outraged. Nobody mentions the simit again.']];
+  ['The options','A national holiday? Too expensive. Winning the World Cup? Too unlikely. Invading Lesbos? Well… the boats are already paid for.']];
 let page=0;
 function minister(x,y,s,c,sweat){at(x,y,s,()=>{path('M-34 60Q-34 18 0 18Q34 18 34 60z',c);path('M-10 19L0 42L10 19z','#fff');path('M-3 24H3L5 44L0 50L-5 44z','#e30a17');
   dot(0,-4,23,'#f0b98d',25);path('M-23-8Q-22-32 0-32Q22-32 23-8Q12-20 0-20Q-12-20-23-8z','#4a3a35');
@@ -229,9 +228,6 @@ function story(){
   if(page==1){at(x,y-62*s,s,()=>{box(-88,-62,176,104,8,'#fff');g.lineWidth=7;g.lineJoin='round';g.lineCap='round';g.strokeStyle='#e30a17';g.beginPath();[[-70,-44],[-40,-26],[-18,-34],[14,0],[34,-8],[66,28]].forEach(q=>g.lineTo(...q));g.stroke();path('M76 36L52 32L70 14z','#e30a17')});
     minister(x-92*s,y+48*s,s,'#26324d',true);minister(x+92*s,y+48*s,s,'#4d2a3a',true);minister(x,y+56*s,1.15*s,'#171b26',true);box(x-160*s,y+100*s,320*s,30*s,8,'#8a4a20');box(x-160*s,y+100*s,320*s,9*s,4,'#b06a34')}
   if(page==2){ship(x-92*s,y+4*s,.85*s,false);ship(x+92*s,y+4*s,.85*s,false);ship(x,y+34*s,1.25*s);at(x+76*s,y-88*s,s,()=>{box(-46,-18,92,36,6,'#ffd34d');text('PAID',0,1,24,'#3b0a10')},.16)}
-  if(page==3){at(x,y+20*s,1.5*s,()=>{dot(0,46,66,'#fff',13);dot(0,44,48,'#d5dde6',8);g.lineWidth=10;g.strokeStyle='#d5dde6';g.beginPath();g.arc(46,8,16,-1.5,1.6);g.stroke();path('M-46-20H46Q46 44 14 46H-14Q-46 44-46-20z','#fff');path('M26-20H46Q46 44 14 46H4Q30 30 26-20z','#d5dde6');dot(0,-20,46,'#fff',11);dot(0,-19,39,'#4a2410',7.5);
-      g.strokeStyle='#fff';g.lineWidth=5;g.lineCap='round';for(const i of[-16,0,16]){g.beginPath();g.moveTo(i,-38);g.quadraticCurveTo(i+Math.sin(t*3+i)*9,-52,i,-66);g.stroke()}});
-    flag(x-120*s,y+84*s,2*s,true);flag(x+82*s,y-44*s,2*s,false);}
 }
 function tell(i){page=i;$('#story h2').textContent=STORY[i][0];$('#story p').textContent=STORY[i][1];$('#next').textContent=i==STORY.length-1?'Set sail':'Next';beep([392,440,494,587][i],.2,'triangle',.12)}
 
