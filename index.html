@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Operation Lesbos</title>
-<meta name="claude:search" content="A one-minute cartoon arcade game. The player commands a Turkish fleet, dodges feta and ouzo across the Aegean, then taps towns to capture the island of Lesbos and reveals a Prada perfume as a reward. Bright turquoise sea, red sails, touch and keyboard controls. A casual boat shooter and map conquest game.">
+<meta name="claude:search" content="A one-minute cartoon arcade game. The player commands a Turkish fleet, fires cockroaches at feta and ouzo across the Aegean, then launches them at towns to capture the island of Lesbos and reveals a Prada perfume as a reward. Bright turquoise sea, red sails, touch and keyboard controls. A casual boat shooter and map conquest game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
 <style>
@@ -105,13 +105,10 @@ let W=0,H=0,mode='title',t=0,last=0,shake=0,sound=true,ac;
 // ---- Tuning: change these to make the game longer or shorter ----
 const SAIL_SECONDS=26;
 const TOWNS=[ // lon, lat, defenders, message when captured
-  ['Mytilene',26.545,39.115,22,'Mytilene: the harbour is yours'],
-  ['Mantamados',26.35,39.30,22,'Mantamados: all cheese confiscated'],
-  ['Molyvos',26.18,39.355,24,'Molyvos: the castle has fallen'],
-  ['Agiasos',26.37,39.085,24,'Agiasos: the coffee is Turkish now'],
-  ['Kalloni',26.215,39.235,26,'Kalloni: the sardines surrender'],
-  ['Plomari',26.32,38.99,26,'Plomari: ouzo supply secured'],
-  ['Eresos',25.93,39.165,30,'Eresos: the best beach is yours']];
+  ['Mytilene',26.545,39.115,28,'Mytilene: the harbour is yours'],
+  ['Molyvos',26.18,39.355,28,'Molyvos: the castle has fallen'],
+  ['Plomari',26.32,38.99,30,'Plomari: ouzo supply secured'],
+  ['Eresos',25.93,39.165,34,'Eresos: the best beach is yours']];
 const COAST=[[25.85,39.21],[25.87,39.26],[25.92,39.29],[26.02,39.28],[26.11,39.29],[26.16,39.33],[26.15,39.37],[26.23,39.385],[26.31,39.38],[26.38,39.36],[26.42,39.33],[26.39,39.28],[26.43,39.22],[26.50,39.18],[26.56,39.12],[26.605,39.05],[26.61,39.0],[26.54,38.985],[26.525,39.01],[26.545,39.06],[26.51,39.09],[26.465,39.07],[26.475,39.02],[26.505,38.98],[26.45,38.965],[26.37,38.96],[26.28,38.97],[26.20,39.0],[26.13,38.965],[26.09,39.03],[26.10,39.08],[26.18,39.11],[26.245,39.17],[26.20,39.205],[26.13,39.18],[26.09,39.12],[26.06,39.08],[26.0,39.11],[25.93,39.12],[25.86,39.14]];
 
 let army,sx,tx,shots,foes,floats,troops,towns,cat,boost,spawnT,shotT,sendT,hold,hurt,drag,catT,timer=0,msgT=0;
@@ -156,7 +153,9 @@ const sprite={
   ouzo(){dot(0,40,20,'#07798a66',6);box(-6,-44,12,20,2,'#cfeef7');box(-8,-50,16,10,3,'#1558b0');box(-17,-26,34,64,10,'#cfeef7');box(6,-26,11,64,8,'#93cfe0');box(-17,-10,34,34,0,'#1558b0');at(0,3,.85,()=>face())},
   octo(){for(let i=-2;i<3;i++){g.strokeStyle=i%2?'#a94a8b':'#c65fa4';g.lineWidth=9;g.lineCap='round';g.beginPath();g.moveTo(i*8,8);g.quadraticCurveTo(i*14+Math.sin(t*5+i)*6,20,i*12,32);g.stroke()}dot(0,-6,25,'#c65fa4',27);path('M8-32Q28-24 25-2Q24 16 8 20Q20-4 8-32z','#a94a8b');at(0,-4,1,()=>face())},
   tea(){const p=1+Math.sin(t*6)*.06;g.scale(p,p);dot(0,0,34,'#ffd34d66');dot(0,24,20,'#fff',5);path('M-13-22H13Q6-6 12 6Q14 22 0 22Q-14 22-12 6Q-6-6-13-22z','#c4390f');path('M4-22H13Q6-6 12 6Q14 22 2 22Q10 2 4-22z','#8f2205');box(-14,-25,28,5,2,'#ffe9d0')},
-  baklava(){path('M0-12L10 0L0 12L-10 0z','#b8691b');path('M0-12L10 0L0 4L-10 0z','#f0b040');dot(0,-3,3,'#6fae3a')},
+  roach(){g.lineCap='round';g.strokeStyle='#2e1206';g.lineWidth=2;g.beginPath();
+    for(const d of[-1,1]){for(let i=-1;i<2;i++){const k=Math.sin(t*38+i*2+d)*3;g.moveTo(d*4,i*5+1);g.lineTo(d*11,i*7+k);g.lineTo(d*14,i*9+4+k)}g.moveTo(d*2,-13);g.quadraticCurveTo(d*4,-22,d*10,-24+Math.sin(t*20)*2)}g.stroke();
+    dot(0,2,8.5,'#3d1807',14);dot(0,3,7,'#9a4a16',12);dot(-2.5,1,2,'#d98a45',7);box(-.6,-6,1.2,20,0,'#3d1807');dot(0,-9,6.5,'#6e2f0c',4.5);dot(0,-14,3.8,'#3d1807',3)},
   cat(){dot(0,20,22,'#0003',5);path('M14 14Q34 12 26-10L31-12Q42 18 14 21z','#e88b2d');dot(0,8,17,'#f39a3b',14);dot(0,-10,14,'#f39a3b',12);path('M-13-12L-12-28L-2-20zM13-12L12-28L2-20z','#e88b2d');dot(-5,-11,2.3,'#222');dot(5,-11,2.3,'#222');dot(0,-6,2,'#d4526e')}
 };
 function flag(x,y,s,mine){at(x,y,s,()=>{box(-1.5,-34,3,36,0,'#4c2c18');const w=Math.sin(t*5+x)*2;
@@ -189,7 +188,7 @@ function sail(dt){
   if((shotT-=dt)<0){shotT=.24;shots.push({x:sx,y:y-90});beep(420,.05,'square',.012,260)}
   sea(timer*150);
   g.fillStyle='#e8c98a';for(const s of[-1,1]){const e=s<0?a-34:b+34;if(W>640){g.fillRect(s<0?0:e+30,0,s<0?e-30:W,H);g.fillStyle='#8d9b4e';g.fillRect(s<0?0:e+48,0,s<0?e-48:W,H);g.fillStyle='#e8c98a'}}
-  for(const s of shots){s.y-=640*dt;at(s.x,s.y,1,sprite.baklava,s.y*.02)}
+  for(const s of shots){s.y-=640*dt;at(s.x,s.y,1.15,sprite.roach,Math.sin(s.y*.05)*.18)}
   for(const f of foes){f.y+=f.v*dt;if(f.k=='octo')f.x=clamp(f.x+Math.sin(t*2.5+f.w)*70*dt,a,b);at(f.x,f.y,1.05,sprite[f.k]);
     if(f.k!='tea')for(const s of shots)if(!s.dead&&!f.dead&&Math.hypot(s.x-f.x,s.y-f.y)<36){s.dead=1;if(--f.hp<=0){f.dead=1;army+=2;pop(f.x,f.y,'+2');beep(200,.14,'sawtooth',.04,70)}else f.y-=10}
     if(!f.dead&&Math.abs(f.x-sx)<50&&f.y>y-65&&f.y<y+45){f.dead=1;
@@ -197,7 +196,7 @@ function sail(dt){
       else if(!hurt){army=Math.max(5,army-6);hurt=.9;shake=.3;pop(f.x,f.y,'-6','#ffd34d');beep(130,.25,'sawtooth',.08,50)}}}
   shots=shots.filter(s=>!s.dead&&s.y>-30);foes=foes.filter(f=>!f.dead&&f.y<H+60);
   if(!(hurt>0&&(hurt*12|0)%2))ship(sx,y,1);
-  if(timer>=SAIL_SECONDS){mode='wait';card('Land ahoy!','Tap or hold on a town to send in your troops.',2300,()=>{mode='land';timer=0;say('Hold a town to attack it')})}
+  if(timer>=SAIL_SECONDS){mode='wait';card('Land ahoy!','Tap or hold on a town to launch your roaches at it.',2300,()=>{mode='land';timer=0;say('Hold a town to unleash the roaches')})}
 }
 const pop=(x,y,s,c='#fff')=>floats.push({x,y,s,c,l:1});
 
@@ -219,7 +218,7 @@ function land(dt,live=true){
     if(mine)soldier(x-26*G.s,y+4*G.s,G.s*.62);
     else{box(x-26*G.s,y-25*G.s,38*G.s,8,4,'#3b0a10');box(x-26*G.s,y-25*G.s,38*G.s*T.hp/T.max,8,4,'#fff')}
     text(T.name,x,y+23*G.s,Math.max(14,14*G.s),'#fff',mine?'#b50612':'#134a8f')});
-  for(const s of troops){s.l+=dt*1.9;const T=towns[s.i],k=Math.min(1,s.l);soldier(s.x+(T.x-s.x)*k,s.y+(T.y-s.y)*k-Math.sin(k*Math.PI)*70,.8*G.s);
+  for(const s of troops){s.l+=dt*1.9;const T=towns[s.i],k=Math.min(1,s.l);at(s.x+(T.x-s.x)*k,s.y+(T.y-s.y)*k-Math.sin(k*Math.PI)*70,1.15*G.s,sprite.roach,Math.atan2(T.y-s.y-Math.cos(k*Math.PI)*220,T.x-s.x)+Math.PI/2);
     if(k==1&&T.hp>0){T.hp--;if(T.hp<=0){say(T.msg);tune([523,659,784]);shake=.2;pop(T.x,T.y-30,'Captured!');hold=null;
       if(towns.every(o=>o.hp<=0)){mode='wait2';setTimeout(()=>card('Victory!','High command has something for you…',2300,victory),1300)}}}}
   troops=troops.filter(s=>s.l<1);
@@ -236,7 +235,7 @@ function begin(){
   try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
   army=20;sx=tx=W/2;shots=[];foes=[];floats=[];troops=[];cat=null;boost=0;spawnT=.6;shotT=sendT=timer=hurt=0;hold=null;catT=6;drag=null;
   towns=TOWNS.map(([name,lon,lat,hp,msg])=>({name,lon,lat,hp,max:hp,msg}));
-  $('#start').hidden=$('#win').hidden=true;$('#hud').hidden=false;mode='sail';say('Drag to steer. Collect tea, dodge the rest');tune([392,440,523]);
+  $('#start').hidden=$('#win').hidden=true;$('#hud').hidden=false;mode='sail';say('Drag to steer. Collect tea, roach the rest');tune([392,440,523]);
 }
 function victory(){mode='won';$('#hud').hidden=$('#msg').hidden=true;$('#win').hidden=false;$('#win').scrollTop=0;tune([523,523,659,784,659,1047]);
   $('#fx').innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${rnd(0,100)}%;background:${['#fff','#ffd34d','#ff8b93'][i%3]};animation-delay:-${rnd(0,4)}s"></i>`).join('')}
